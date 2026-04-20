@@ -66,6 +66,10 @@
           <button class="lang-btn active" data-lang="fr">FR</button>
           <button class="lang-btn" data-lang="ar">عربي</button>
         </div>
+        <button class="cart-btn" id="cartToggle" aria-label="Cart">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
         <button class="hamburger" id="hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -96,10 +100,10 @@
           Découvrez la gamme de moulins à café Qhiwtek — puissance, élégance et qualité supérieure pour votre cuisine marocaine. Moulez vos grains en quelques secondes.
         </p>
         <div class="hero-cta-group">
-          <a href="https://wa.me/212638273545?text=Salam%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20vos%20moulins%20%C3%A0%20caf%C3%A9%20Qhiwtek.%20Pouvez-vous%20m'aider%20%C3%A0%20choisir%20%3F" class="btn btn-whatsapp btn-lg pulse" id="heroCta" target="_blank">
+          <button class="btn btn-whatsapp btn-lg pulse" id="heroCta">
             <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             <span data-fr="Commander sur WhatsApp" data-ar="اطلب عبر واتساب">Commander sur WhatsApp</span>
-          </a>
+          </button>
           <a href="#comparison" class="btn btn-outline btn-lg">
             <span data-fr="Voir les Modèles" data-ar="شاهد الموديلات">Voir les Modèles</span>
           </a>
@@ -170,10 +174,10 @@
             <span class="price-current">99 <span class="price-currency">DH</span></span>
           </div>
           <div class="card-cta">
-            <a href="https://wa.me/212638273545?text=Salam%2C%20je%20voudrais%20commander%20le%20moulin%20Prima%20Essentiel%20100W.%20Merci%20!" class="btn btn-whatsapp" target="_blank">
+            <button class="btn btn-whatsapp add-to-cart-btn" data-name="Qhiwtek 100W" data-price="99" data-image="assets_v2/essentiel_100w_pro.png">
               <svg viewBox="0 0 24 24" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               <span data-fr="Commander" data-ar="اطلب الآن">Commander</span>
-            </a>
+            </button>
           </div>
         </div>
 
@@ -211,10 +215,10 @@
             <span class="price-current">149 <span class="price-currency">DH</span></span>
           </div>
           <div class="card-cta">
-            <a href="https://wa.me/212638273545?text=Salam%2C%20je%20voudrais%20commander%20le%20moulin%20Prima%20Standard%20150W.%20Merci%20!" class="btn btn-whatsapp" target="_blank">
+            <button class="btn btn-whatsapp add-to-cart-btn" data-name="Qhiwtek 150W" data-price="149" data-image="assets_v2/standard_black_pro.png">
               <svg viewBox="0 0 24 24" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               <span data-fr="Commander" data-ar="اطلب الآن">Commander</span>
-            </a>
+            </button>
           </div>
         </div>
 
@@ -248,10 +252,10 @@
             <span class="price-current">199 <span class="price-currency">DH</span></span>
           </div>
           <div class="card-cta">
-            <a href="https://wa.me/212638273545?text=Salam%2C%20je%20voudrais%20commander%20le%20moulin%20Prima%20Premium%20Inox%20150W.%20Merci%20!" class="btn btn-whatsapp" target="_blank">
+            <button class="btn btn-whatsapp add-to-cart-btn" data-name="Qhiwtek 150W Inox" data-price="199" data-image="assets_v2/premium_inox_pro.png">
               <svg viewBox="0 0 24 24" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               <span data-fr="Commander" data-ar="اطلب الآن">Commander</span>
-            </a>
+            </button>
           </div>
         </div>
 
@@ -282,10 +286,10 @@
             <li data-fr="Nettoyage facile en quelques secondes" data-ar="تنظيف سهل في ثوانٍ قليلة">Nettoyage facile en quelques secondes</li>
           </ul>
           <div class="detail-price">99 DH</div>
-          <a href="https://wa.me/212638273545?text=Salam%2C%20je%20voudrais%20commander%20le%20moulin%20Prima%20Essentiel%20100W.%20Merci%20!" class="btn btn-whatsapp" target="_blank">
+          <button class="btn btn-whatsapp add-to-cart-btn" data-name="Qhiwtek 100W" data-price="99" data-image="assets_v2/essentiel_100w_pro.png">
             <svg viewBox="0 0 24 24" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             <span data-fr="Commander sur WhatsApp" data-ar="اطلب عبر واتساب">Commander sur WhatsApp</span>
-          </a>
+          </button>
         </div>
       </div>
     </div>
@@ -309,10 +313,10 @@
             <li data-fr="Parfait pour les familles et l'usage quotidien" data-ar="مثالي للعائلات والاستخدام اليومي">Parfait pour les familles et l'usage quotidien</li>
           </ul>
           <div class="detail-price">149 DH</div>
-          <a href="https://wa.me/212638273545?text=Salam%2C%20je%20voudrais%20commander%20le%20moulin%20Prima%20Standard%20150W.%20Merci%20!" class="btn btn-whatsapp" target="_blank">
+          <button class="btn btn-whatsapp add-to-cart-btn" data-name="Qhiwtek 150W" data-price="149" data-image="assets_v2/standard_white_pro.png">
             <svg viewBox="0 0 24 24" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             <span data-fr="Commander sur WhatsApp" data-ar="اطلب عبر واتساب">Commander sur WhatsApp</span>
-          </a>
+          </button>
         </div>
         <div class="detail-images fade-up">
           <div class="main-img">
@@ -346,10 +350,10 @@
             <li data-fr="150g de capacité pour les grandes familles" data-ar="سعة 150 غرام للعائلات الكبيرة">150g de capacité pour les grandes familles</li>
           </ul>
           <div class="detail-price">199 DH</div>
-          <a href="https://wa.me/212638273545?text=Salam%2C%20je%20voudrais%20commander%20le%20moulin%20Prima%20Premium%20Inox%20150W.%20Merci%20!" class="btn btn-whatsapp" target="_blank">
+          <button class="btn btn-whatsapp add-to-cart-btn" data-name="Qhiwtek 150W Inox" data-price="199" data-image="assets_v2/premium_inox_pro.png">
             <svg viewBox="0 0 24 24" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             <span data-fr="Commander sur WhatsApp" data-ar="اطلب عبر واتساب">Commander sur WhatsApp</span>
-          </a>
+          </button>
         </div>
       </div>
     </div>
@@ -538,10 +542,10 @@
       <h2 class="section-title fade-up" data-fr="Prêt à Savourer un Café Fraîchement Moulu ?" data-ar="مستعدون لتذوق قهوة مطحونة طازجة؟">Prêt à Savourer un Café Fraîchement Moulu ?</h2>
       <p class="section-subtitle fade-up" data-fr="Commandez maintenant et recevez votre moulin Qhiwtek chez vous. Paiement à la livraison." data-ar="اطلبوا الآن واستلموا مطحنتكم قهوتك في المنزل. الدفع عند الاستلام.">Commandez maintenant et recevez votre moulin Qhiwtek chez vous. Paiement à la livraison.</p>
       <div class="fade-up" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-        <a href="https://wa.me/212638273545?text=Salam%2C%20je%20voudrais%20commander%20un%20moulin%20Qhiwtek.%20Quel%20mod%C3%A8le%20me%20conseillez-vous%20%3F" class="btn btn-whatsapp btn-lg pulse" target="_blank">
+        <button class="btn btn-whatsapp btn-lg pulse open-cart-only">
           <svg viewBox="0 0 24 24" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           <span data-fr="Commander sur WhatsApp" data-ar="اطلب عبر واتساب">Commander sur WhatsApp</span>
-        </a>
+        </button>
         <a href="#comparison" class="btn btn-outline btn-lg">
           <span data-fr="Revoir les Modèles" data-ar="مراجعة الموديلات">Revoir les Modèles</span>
         </a>
@@ -595,6 +599,74 @@
   </footer>
 
   <!-- ============ FLOATING WHATSAPP ============ -->
+  <!-- ============ CART OVERLAY ============ -->
+  <div class="cart-overlay" id="cartOverlay">
+    <div class="cart-modal">
+      <div class="cart-header">
+        <h2 data-fr="Votre Panier" data-ar="سلة التسوق">Votre Panier</h2>
+        <button class="close-cart" id="closeCart">&times;</button>
+      </div>
+      
+      <div class="cart-content">
+        <div class="cart-items" id="cartItems">
+          <!-- Items will be injected here -->
+          <div class="empty-cart-msg">
+            <p data-fr="Votre panier est vide" data-ar="سلة التسوق فارغة">Votre panier est vide</p>
+            <a href="#comparison" class="btn btn-outline btn-sm" data-fr="Voir les produits" data-ar="عرض المنتجات">Voir les produits</a>
+          </div>
+        </div>
+        
+        <div class="cart-summary" id="cartSummary" style="display: none;">
+          <div class="summary-row">
+            <span data-fr="Total" data-ar="المجموع">Total</span>
+            <span class="total-amount"><span id="cartTotal">0</span> DH</span>
+          </div>
+          
+          <div class="checkout-form-container">
+            <h3 data-fr="Informations de Livraison" data-ar="معلومات التوصيل">Informations de Livraison</h3>
+            <form id="checkoutForm" class="checkout-form">
+              <div class="form-group">
+                <label for="fullName" data-fr="Nom Complet" data-ar="الاسم الكامل">Nom Complet</label>
+                <input type="text" id="fullName" required placeholder="Ex: Ahmed Benjelloun">
+              </div>
+              <div class="form-group">
+                <label for="address" data-fr="Adresse de livraison" data-ar="عنوان التوصيل">Adresse de livraison</label>
+                <input type="text" id="address" required placeholder="Ex: N° 45, Rue Liberté">
+              </div>
+              <div class="form-group">
+                <label for="city" data-fr="Ville" data-ar="المدينة">Ville</label>
+                <input type="text" id="city" required placeholder="Ex: Casablanca">
+              </div>
+              <div class="form-group">
+                <label for="phone" data-fr="Téléphone (WhatsApp)" data-ar="رقـــم الهاتف (واتساب)">Téléphone (WhatsApp)</label>
+                <input type="tel" id="phone" required placeholder="06XXXXXXXX">
+              </div>
+              <div class="form-group">
+                <label for="email" data-fr="Email (Optionnel)" data-ar="البريد الإلكتروني (اختياري)">Email (Optionnel)</label>
+                <input type="email" id="email" placeholder="email@exemple.com">
+              </div>
+              
+              <button type="submit" class="btn btn-whatsapp btn-full" id="confirmOrder">
+                <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                <span data-fr="Confirmer la Commande" data-ar="تأكيد الطلبية">Confirmer la Commande</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkout-success" id="checkoutSuccess" style="display: none;">
+        <div class="success-icon">✅</div>
+        <h2 data-fr="Merci pour votre confiance !" data-ar="شكراً لثقتكم بنا!">Merci pour votre confiance !</h2>
+        <p data-fr="Votre commande a été préparée. Cliquez sur le bouton ci-dessous pour finaliser sur WhatsApp." data-ar="تم تجهيز طلبيتكم. اضغطوا على الزر أدناه لإتمام الطلب عبر واتساب.">Votre commande a été préparée. Cliquez sur le bouton ci-dessous pour finaliser sur WhatsApp.</p>
+        <a id="successWaLink" href="#" target="_blank" class="btn btn-whatsapp btn-lg">
+          <span data-fr="Ouvrir WhatsApp" data-ar="فتح واتساب">Ouvrir WhatsApp</span>
+        </a>
+        <button class="btn btn-outline btn-sm" onclick="location.reload()" style="margin-top: 1rem;" data-fr="Retour à l'accueil" data-ar="العودة للرئيسية">Retour à l'accueil</button>
+      </div>
+    </div>
+  </div>
+
   <a href="https://wa.me/212638273545?text=Salam%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20vos%20moulins%20%C3%A0%20caf%C3%A9%20Qhiwtek." class="whatsapp-float" id="whatsappFloat" target="_blank" aria-label="WhatsApp">
     <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </a>

@@ -318,8 +318,229 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ============================================
-  // INITIAL SCROLL CHECK
+  // CART SYSTEM
   // ============================================
+  let cart = [];
+  
+  // DOM Elements for Cart
+  const cartToggle = document.getElementById('cartToggle');
+  const cartOverlay = document.getElementById('cartOverlay');
+  const closeCart = document.getElementById('closeCart');
+  const cartItemsContainer = document.getElementById('cartItems');
+  const cartCountBadge = document.getElementById('cartCount');
+  const cartTotalEl = document.getElementById('cartTotal');
+  const cartSummary = document.getElementById('cartSummary');
+  const checkoutForm = document.getElementById('checkoutForm');
+  const checkoutSuccess = document.getElementById('checkoutSuccess');
+  const successWaLink = document.getElementById('successWaLink');
+
+  // Load cart from localStorage
+  function loadCart() {
+    try {
+      const savedCart = localStorage.getItem('qhiwtek-cart');
+      if (savedCart) {
+        cart = JSON.parse(savedCart);
+        updateCartUI();
+      }
+    } catch (e) {
+      console.warn('Could not load cart', e);
+    }
+  }
+
+  function saveCart() {
+    try {
+      localStorage.setItem('qhiwtek-cart', JSON.stringify(cart));
+    } catch (e) {
+      console.warn('Could not save cart', e);
+    }
+  }
+
+  function updateCartUI() {
+    // Update badge
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCountBadge.textContent = totalItems;
+    cartCountBadge.style.display = totalItems > 0 ? 'flex' : 'none';
+
+    // Clear and re-render items
+    if (cart.length === 0) {
+      cartItemsContainer.innerHTML = `
+        <div class="empty-cart-msg">
+          <p data-fr="Votre panier est vide" data-ar="سلة التسوق فارغة">${currentLang === 'fr' ? 'Votre panier est vide' : 'سلة التسوق فارغة'}</p>
+          <a href="#comparison" class="btn btn-outline btn-sm" data-fr="Voir les produits" data-ar="عرض المنتجات" id="browseProducts">${currentLang === 'fr' ? 'Voir les produits' : 'عرض المنتجات'}</a>
+        </div>
+      `;
+      cartSummary.style.display = 'none';
+      document.getElementById('browseProducts')?.addEventListener('click', () => cartOverlay.classList.remove('active'));
+    } else {
+      let html = '';
+      let total = 0;
+
+      cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        html += `
+          <div class="cart-item">
+            <div class="cart-item-img">
+              <img src="${item.image}" alt="${item.name}">
+            </div>
+            <div class="cart-item-info">
+              <h4>${item.name}</h4>
+              <div class="cart-item-price">${item.price} DH</div>
+              <div class="cart-qty-controls">
+                <button class="qty-btn minus" data-name="${item.name}">-</button>
+                <span class="qty-val">${item.quantity}</span>
+                <button class="qty-btn plus" data-name="${item.name}">+</button>
+              </div>
+            </div>
+            <button class="cart-item-remove" data-name="${item.name}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </button>
+          </div>
+        `;
+      });
+      cartItemsContainer.innerHTML = html;
+      cartTotalEl.textContent = total;
+      cartSummary.style.display = 'block';
+
+      // Add listeners
+      cartItemsContainer.querySelectorAll('.cart-item-remove').forEach(btn => {
+        btn.addEventListener('click', () => removeFromCart(btn.dataset.name));
+      });
+
+      cartItemsContainer.querySelectorAll('.qty-btn.plus').forEach(btn => {
+        btn.addEventListener('click', () => updateQuantity(btn.dataset.name, 1));
+      });
+
+      cartItemsContainer.querySelectorAll('.qty-btn.minus').forEach(btn => {
+        btn.addEventListener('click', () => updateQuantity(btn.dataset.name, -1));
+      });
+    }
+  }
+
+  function updateQuantity(name, delta) {
+    const item = cart.find(i => i.name === name);
+    if (item) {
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        removeFromCart(name);
+      } else {
+        saveCart();
+        updateCartUI();
+      }
+    }
+  }
+
+  function addToCart(name, price, image) {
+    const existing = cart.find(item => item.name === name);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push({ name, price: parseInt(price), image, quantity: 1 });
+    }
+    saveCart();
+    updateCartUI();
+    cartOverlay.classList.add('active');
+    
+    // Quick animation trigger for badge
+    cartCountBadge.classList.remove('bounce');
+    void cartCountBadge.offsetWidth; // Trigger reflow
+    cartCountBadge.classList.add('bounce');
+  }
+
+  function removeFromCart(name) {
+    cart = cart.filter(item => item.name !== name);
+    saveCart();
+    updateCartUI();
+  }
+
+  // Event Listeners for Overlay
+  cartToggle.addEventListener('click', () => {
+    cartOverlay.classList.add('active');
+    checkoutSuccess.classList.remove('active');
+    setTimeout(() => {
+      checkoutSuccess.style.display = 'none';
+      document.querySelector('.cart-content').style.display = 'flex';
+    }, 300);
+  });
+
+  closeCart.addEventListener('click', () => {
+    cartOverlay.classList.remove('active');
+  });
+
+  cartOverlay.addEventListener('click', (e) => {
+    if (e.target === cartOverlay) cartOverlay.classList.remove('active');
+  });
+
+  // Attach Add to Cart to buttons
+  document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const { name, price, image } = btn.dataset;
+      addToCart(name, price, image);
+    });
+  });
+
+  // Hero CTA and Final CTA simply open the cart
+  document.getElementById('heroCta')?.addEventListener('click', () => {
+    cartOverlay.classList.add('active');
+  });
+
+  document.querySelectorAll('.open-cart-only').forEach(btn => {
+    btn.addEventListener('click', () => {
+      cartOverlay.classList.add('active');
+    });
+  });
+
+  // Handle Checkout Form
+  checkoutForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    // Get form data
+    const formData = {
+      name: document.getElementById('fullName').value,
+      address: document.getElementById('address').value,
+      city: document.getElementById('city').value,
+      phone: document.getElementById('phone').value,
+      email: document.getElementById('email').value || 'N/A'
+    };
+
+    // Calculate total and items list
+    let itemsText = '';
+    let total = 0;
+    cart.forEach(item => {
+      itemsText += `- ${item.name} x${item.quantity} : ${item.price * item.quantity} DH\n`;
+      total += item.price * item.quantity;
+    });
+
+    // Construct WhatsApp message
+    const waPhone = '212638273545';
+    const message = `سلام Qhiwtek! ☕\nطلب جديد (Commande Qhiwtek)\n\n👤 الاسم (Nom): ${formData.name}\n📍 العنوان (Adresse): ${formData.address}\n🏙️ المدينة (Ville): ${formData.city}\n📞 الهاتف (Tél): ${formData.phone}\n📧 البريد (Email): ${formData.email}\n\n📦 الطلبية (Commande):\n${itemsText}\n💰 المجموع (Total): ${total} DH`;
+    
+    const waLink = `https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`;
+    
+    // Clear cart and show success
+    cart = [];
+    saveCart();
+    updateCartUI();
+    
+    // Show success state
+    document.querySelector('.cart-content').style.display = 'none';
+    checkoutSuccess.style.display = 'flex';
+    setTimeout(() => {
+      checkoutSuccess.classList.add('active');
+    }, 10);
+    successWaLink.href = waLink;
+    
+    // Open WhatsApp after a short delay
+    setTimeout(() => {
+      window.open(waLink, '_blank');
+    }, 1500);
+  });
+
+  // Initial load
+  loadCart();
+
+  // Update scroll and visibility
   handleScroll();
   handleWhatsAppVisibility();
 });
