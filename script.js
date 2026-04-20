@@ -41,6 +41,13 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
+    // Update Document Title
+    if (isArabic) {
+      document.title = "Qhiwtek — مطاحن قهوة كهربائية ممتازة في المغرب";
+    } else {
+      document.title = "Qhiwtek — Moulins à Café Électriques Premium au Maroc | مطاحن القهوة";
+    }
+
     // Update active lang button
     langBtns.forEach(btn => {
       btn.classList.toggle('active', btn.dataset.lang === lang);
